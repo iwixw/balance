@@ -1,0 +1,47 @@
+plugins {
+    id 'com.android.application' version '8.7.3'
+    id 'com.chaquo.python' version '17.2.0'
+}
+
+android {
+    namespace 'ru.balance.mobile'
+    compileSdk 35
+    buildToolsVersion '36.0.0'
+
+    defaultConfig {
+        applicationId 'ru.balance.mobile'
+        minSdk 24
+        targetSdk 34
+        versionCode 12
+        versionName '1.0.11'
+        ndk { abiFilters 'arm64-v8a', 'x86_64' }
+    }
+
+    sourceSets {
+        main.assets.srcDir layout.buildDirectory.dir('generated/balance/assets')
+    }
+}
+
+chaquopy {
+    defaultConfig {
+        version = '3.12'
+        def pythonPath = providers.environmentVariable('BALANCE_BUILD_PYTHON').orNull
+        if (pythonPath) buildPython(pythonPath)
+    }
+    sourceSets {
+        main.srcDir layout.buildDirectory.dir('generated/balance/python')
+    }
+}
+
+tasks.register('syncBalanceAssets', Sync) {
+    from(rootProject.file('../static')) { into 'balance' }
+    into layout.buildDirectory.dir('generated/balance/assets')
+}
+tasks.register('syncBalancePython', Sync) {
+    from rootProject.file('../app.py')
+    into layout.buildDirectory.dir('generated/balance/python')
+}
+tasks.configureEach {
+    if (name.startsWith('merge') && name.endsWith('Assets')) dependsOn 'syncBalanceAssets'
+    if (name.endsWith('PythonSources')) dependsOn 'syncBalancePython'
+}

@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .forecast-link { @apply flex min-h-12 items-center justify-between rounded-xl bg-accent-100 px-4 py-3 text-sm font-semibold text-accent-800 hover:bg-accent-200 active:bg-accent-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-700; }
+  .undo-action { @apply inline-flex min-h-11 items-center rounded-lg px-2 text-sm font-semibold text-accent-800 hover:bg-accent-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-700; }
+  .delete-action { @apply flex min-h-11 w-full items-center justify-center rounded-lg px-4 text-sm font-semibold text-red-800 hover:bg-red-50 active:bg-red-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-red-800; }
+  .overview-action { @apply inline-flex min-h-12 items-center justify-center rounded-full bg-accent-300 px-6 py-3 text-base font-semibold text-neutral-950 hover:bg-accent-400 active:bg-accent-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-700; }
+  .primary { @apply flex min-h-12 w-full items-center justify-center rounded-xl bg-accent-300 px-4 py-3 text-center text-base font-semibold text-neutral-950 hover:bg-accent-400 active:bg-accent-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-700; }
+  .field { @apply mt-2 min-h-12 w-full rounded-lg border border-neutral-500 bg-white px-3 py-2 text-neutral-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-700; }
+  .chip { @apply flex min-h-11 flex-1 items-center justify-center rounded-lg px-2 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-700; }
+  .icon { @apply inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent-50 text-accent-800; }
+  .row { @apply flex min-h-16 items-center gap-3 border-b border-neutral-200 py-2; }
+}
